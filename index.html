@@ -38,6 +38,16 @@
   .pill{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);border-radius:999px;padding:11px 20px;transition:background .25s,transform .25s}
   .pill:hover{background:var(--accent);transform:translateY(-1px)}
   .pill svg{width:14px;height:14px}
+  .burger{display:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);cursor:pointer;position:relative}
+  .burger i{position:absolute;left:15px;right:15px;height:1.5px;background:var(--cream);transition:transform .3s,opacity .3s}
+  .burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:23.5px}.burger i:nth-child(3){top:29px}
+  .burger.open i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .burger.open i:nth-child(2){opacity:0}
+  .burger.open i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+  .mmenu{display:flex;flex-direction:column;padding:8px 24px 28px;border-top:1px solid var(--line)}
+  .mmenu[hidden]{display:none}
+  .mmenu a{font-size:44px;line-height:1.15;padding:8px 0;border-bottom:1px solid var(--line)}
+  .mmenu a:last-child{border-bottom:0}
 
   /* HERO */
   .hero{padding:clamp(48px,8vw,110px) 0 clamp(60px,8vw,100px);display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}
@@ -281,6 +291,9 @@
   .vscreen:hover .vplay{transform:scale(1.08)}
   .vscreen.playing .vplay{opacity:0;pointer-events:none}
   .vscreen{cursor:pointer}
+  .vscreen.loading .vplay svg{display:none}
+  .vscreen.loading .vplay::after{content:"";width:24px;height:24px;border-radius:50%;border:2.5px solid var(--ink);border-right-color:transparent;animation:vspin .8s linear infinite}
+  @keyframes vspin{to{transform:rotate(360deg)}}
   .edu p.label.edu-st{color:var(--accent);margin-top:2px}
   .hz-videos,.petria-videos,.fernanda-videos{background:var(--cream-2)}
   .hz .vph,.case-petria .vph,.case-fernanda .vph{color:var(--accent);background:none}
@@ -316,6 +329,8 @@
 
   @media (max-width:900px){
     .menu{display:none}
+    header .pill{display:none}
+    .burger{display:block}
     .sl-logos{grid-template-columns:1fr}
     .sl-logos .hz{aspect-ratio:1963/1081}
     .sl-logos .lo1{order:1}
@@ -336,6 +351,8 @@
     .prow .cat{display:none}
     .prow .name{font-size:clamp(36px,12vw,64px);min-width:0}
     .pnext .prow .name{font-size:clamp(32px,10vw,56px)}
+    .pnext .prow{grid-template-columns:minmax(0,1fr) 44px;row-gap:6px}
+    .pnext .prow .n{grid-column:1/-1}
     #contato h2{font-size:clamp(44px,13vw,110px);padding-left:.45em}
     #contato .bigstar{width:90px;height:90px;right:6%;bottom:60px}
     .prow .go{width:44px;height:44px}
@@ -394,7 +411,15 @@
     </div>
     <span class="label" style="display:none" id="mlogo">Marcela</span>
     <a href="#contato" class="pill label"><span>Vamos conversar</span><svg><use href="#arrow"/></svg></a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </nav>
+  <div class="mmenu" hidden>
+    <a href="#top" class="cond">Sobre</a>
+    <a href="#formacao" class="cond">Formação</a>
+    <a href="#habilidades" class="cond">Habilidades</a>
+    <a href="#projetos" class="cond">Projetos</a>
+    <a href="#contato" class="cond">Contato</a>
+  </div>
 </header>
 
 <main>
@@ -453,6 +478,7 @@
         <div class="skill rv"><span class="mono">Of</span><div><h3>Pacote Office</h3><p class="label">Word, Excel &amp; PowerPoint</p></div></div>
         <div class="skill rv"><span class="mono">&lt;/&gt;</span><div><h3>Noções de desenvolvimento web</h3><p class="label">Sites &amp; páginas web</p></div></div>
         <div class="skill rv"><span class="mono">Fg</span><div><h3>Noções de Figma</h3><p class="label">Interfaces &amp; protótipos</p></div></div>
+        <div class="skill rv"><span class="mono">Cl</span><div><h3>Claude</h3><p class="label">IA para criação &amp; produtividade</p></div></div>
       </div>
     </div>
   </section>
@@ -668,9 +694,9 @@
 
       <div class="block-title label rv">Vídeos</div>
       <div class="sl-videos">
-        <div class="vphone rv"><div class="vscreen"><video src="assets/siler/video-1.mp4" poster="assets/siler/capa-1.jpg" playsinline preload="none"></video><img class="vcap" src="assets/siler/capa-1.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><svg><use href="#siler"/></svg><span class="label">Vídeo 01</span></div></div></div>
-        <div class="vphone rv"><div class="vscreen"><video src="assets/siler/video-2.mp4" poster="assets/siler/capa-2.jpg" playsinline preload="none"></video><img class="vcap" src="assets/siler/capa-2.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><svg><use href="#siler"/></svg><span class="label">Vídeo 02</span></div></div></div>
-        <div class="vphone rv"><div class="vscreen"><video src="assets/siler/video-3b.mp4" poster="assets/siler/capa-3.jpg" playsinline preload="none"></video><img class="vcap" src="assets/siler/capa-3.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 3"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><svg><use href="#siler"/></svg><span class="label">Vídeo 03</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/siler/video-1.mp4" poster="assets/siler/capa-1.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/siler/capa-1.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><svg><use href="#siler"/></svg><span class="label">Vídeo 01</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/siler/video-2.mp4" poster="assets/siler/capa-2.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/siler/capa-2.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><svg><use href="#siler"/></svg><span class="label">Vídeo 02</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/siler/video-3b.mp4" poster="assets/siler/capa-3.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/siler/capa-3.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 3"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><svg><use href="#siler"/></svg><span class="label">Vídeo 03</span></div></div></div>
       </div>
     </div>
   </section>
@@ -691,9 +717,9 @@
 
       <div class="block-title label rv">Vídeos</div>
       <div class="sl-videos hz-videos">
-        <div class="vphone rv"><div class="vscreen"><video src="assets/homenz/video-1.mp4" poster="assets/homenz/capa-1.jpg" playsinline preload="none"></video><img class="vcap" src="assets/homenz/capa-1.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 01</span></div></div></div>
-        <div class="vphone rv"><div class="vscreen"><video src="assets/homenz/video-2.mp4" poster="assets/homenz/capa-2.jpg" playsinline preload="none"></video><img class="vcap" src="assets/homenz/capa-2.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 02</span></div></div></div>
-        <div class="vphone rv"><div class="vscreen"><video src="assets/homenz/video-3.mp4" poster="assets/homenz/capa-3.jpg" playsinline preload="none"></video><img class="vcap" src="assets/homenz/capa-3.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 3"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 03</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/homenz/video-1.mp4" poster="assets/homenz/capa-1.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/homenz/capa-1.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 01</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/homenz/video-2.mp4" poster="assets/homenz/capa-2.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/homenz/capa-2.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 02</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/homenz/video-3.mp4" poster="assets/homenz/capa-3.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/homenz/capa-3.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 3"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 03</span></div></div></div>
       </div>
     </div>
   </section>
@@ -705,7 +731,7 @@
     <div class="wrap">
       <div class="case-head rv">
         <h3 class="cond">Pétria Azevedo</h3>
-        <span class="script sub">direito trabalhista da gestante</span>
+        <span class="script sub">direito da gestante</span>
       </div>
       <div class="case-desc rv">
         <p>Vídeos curtos para as redes sociais da advogada Pétria Azevedo. Neste projeto, executei a edição de vídeo: cortes, ritmo, legendas e textos na tela.</p>
@@ -714,9 +740,9 @@
 
       <div class="block-title label rv">Vídeos</div>
       <div class="sl-videos petria-videos">
-        <div class="vphone rv"><div class="vscreen"><video src="assets/petria/video-1.mp4" poster="assets/petria/capa-1.jpg" playsinline preload="none"></video><img class="vcap" src="assets/petria/capa-1.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 01</span></div></div></div>
-        <div class="vphone rv"><div class="vscreen"><video src="assets/petria/video-2.mp4" poster="assets/petria/capa-2.jpg" playsinline preload="none"></video><img class="vcap" src="assets/petria/capa-2.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 02</span></div></div></div>
-        <div class="vphone rv"><div class="vscreen"><video src="assets/petria/video-3.mp4" poster="assets/petria/capa-3.jpg" playsinline preload="none"></video><img class="vcap" src="assets/petria/capa-3.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 3"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 03</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/petria/video-1.mp4" poster="assets/petria/capa-1.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/petria/capa-1.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 01</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/petria/video-2.mp4" poster="assets/petria/capa-2.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/petria/capa-2.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 02</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/petria/video-3.mp4" poster="assets/petria/capa-3.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/petria/capa-3.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 3"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 03</span></div></div></div>
       </div>
     </div>
   </section>
@@ -738,9 +764,9 @@
 
       <div class="block-title label rv">Vídeos</div>
       <div class="sl-videos fernanda-videos">
-        <div class="vphone rv"><div class="vscreen"><video src="assets/fernanda/video-1.mp4" poster="assets/fernanda/capa-1.jpg" playsinline preload="none"></video><img class="vcap" src="assets/fernanda/capa-1.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 01</span></div></div></div>
-        <div class="vphone rv"><div class="vscreen"><video src="assets/fernanda/video-2.mp4" poster="assets/fernanda/capa-2.jpg" playsinline preload="none"></video><img class="vcap" src="assets/fernanda/capa-2.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 02</span></div></div></div>
-        <div class="vphone rv"><div class="vscreen"><video src="assets/fernanda/video-3.mp4" poster="assets/fernanda/capa-3.jpg" playsinline preload="none"></video><img class="vcap" src="assets/fernanda/capa-3.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 3"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 03</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/fernanda/video-1.mp4" poster="assets/fernanda/capa-1.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/fernanda/capa-1.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 01</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/fernanda/video-2.mp4" poster="assets/fernanda/capa-2.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/fernanda/capa-2.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 02</span></div></div></div>
+        <div class="vphone rv"><div class="vscreen"><video src="assets/fernanda/video-3.mp4" poster="assets/fernanda/capa-3.jpg" playsinline preload="metadata"></video><img class="vcap" src="assets/fernanda/capa-3.jpg" alt=""><button class="vplay" aria-label="Reproduzir vídeo 3"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vph"><span class="label">Vídeo 03</span></div></div></div>
       </div>
     </div>
   </section>
@@ -792,7 +818,7 @@
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!home.hidden)setActive(map[e.target.id])}),{rootMargin:'-45% 0px -50% 0px'});
   ['habilidades','formacao','projetos','contato'].forEach(id=>so.observe(document.getElementById(id)));
   addEventListener('scroll',()=>{if(scrollY<200&&!home.hidden)setActive(0)},{passive:true});
-  document.querySelector('header .menu a[href="#top"]').addEventListener('click',e=>{if(!home.hidden&&!location.hash.match(/agatah|habitare|siler|homenz|petria|fernanda/))return;e.preventDefault();history.pushState(null,'',location.pathname);route();scrollTo({top:0})});
+  document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const p=!home.hidden&&!location.hash.match(/agatah|habitare|siler|homenz|petria|fernanda/);history.pushState(null,'',location.pathname);if(p){scrollTo({top:0,behavior:'smooth'})}else{route();scrollTo({top:0})}}));
 
 
   // Studio Siler: site real dentro das molduras (iframe escalado)
@@ -811,10 +837,12 @@
     cap.addEventListener('error',()=>cap.remove());
     if(cap.complete&&cap.naturalWidth)box.classList.add('has-cap');
     box.addEventListener('click',()=>{
+      if(box.classList.contains('loading'))return;
       document.querySelectorAll('.vscreen video').forEach(o=>{if(o!==v&&!o.paused)o.pause()});
-      if(v.paused){v.play().then(()=>box.classList.add('playing')).catch(()=>{})}else v.pause();
+      if(v.paused){box.classList.add('loading');v.play().catch(()=>box.classList.remove('loading'))}else v.pause();
     });
-    v.addEventListener('pause',()=>box.classList.remove('playing'));
+    v.addEventListener('playing',()=>{box.classList.remove('loading');box.classList.add('playing')});
+    v.addEventListener('pause',()=>box.classList.remove('playing','loading'));
     v.addEventListener('ended',()=>{box.classList.remove('playing');v.currentTime=0});
   });
 
@@ -829,6 +857,12 @@
     try{await navigator.clipboard.writeText(s.dataset.hex);t.textContent=s.dataset.hex+' copiado!'}catch(e){t.textContent=s.dataset.hex}
     t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1600);
   }));
+
+  (()=>{const b=document.querySelector('.burger'),m=document.querySelector('.mmenu');
+    const set=o=>{m.hidden=!o;b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
+    b.addEventListener('click',()=>set(m.hidden));
+    m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+    addEventListener('resize',()=>{if(innerWidth>900)set(false)});})();
 </script>
 </body>
 </html>
