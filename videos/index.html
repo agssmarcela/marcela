@@ -397,6 +397,9 @@
   .vscreen.auto{cursor:default}
   .vskills{padding-top:clamp(70px,9vw,120px)}
   .vskills .skills-grid{margin-top:32px}
+  body{padding-top:0!important}
+  html{scroll-padding-top:0!important}
+  .hero{padding-top:clamp(28px,4vw,56px)!important;padding-bottom:clamp(24px,4vw,48px)!important}
   footer{margin-top:clamp(80px,10vw,140px)}
   @media (max-width:900px){header .pill{display:inline-flex!important}}
   @media (max-width:560px){header .pill span{display:inline!important}}
@@ -411,11 +414,6 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
-<header id="top">
-  <nav class="wrap">
-    <span class="label" style="letter-spacing:.2em">Marcela</span>
-  </nav>
-</header>
 
 <main>
   <div class="wrap hero">
@@ -542,7 +540,6 @@
 <script>
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-  addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>10),{passive:true});
   document.querySelectorAll('.vscreen:not(.auto)').forEach(box=>{
     const v=box.querySelector('video'),cap=box.querySelector('.vcap');
     if(cap){cap.addEventListener('load',()=>box.classList.add('has-cap'));cap.addEventListener('error',()=>cap.remove());if(cap.complete&&cap.naturalWidth)box.classList.add('has-cap')}
